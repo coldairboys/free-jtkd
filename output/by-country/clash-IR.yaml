@@ -5,6 +5,16 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇮🇷 IR 01 - xiaohe
+  type: vmess
+  server: ot.digistoretg.ir
+  port: 8989
+  uuid: 1e60c56c-43a8-43a0-a0fd-399abcf661c9
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: false
+  skip-cert-verify: true
+- name: 🇮🇷 IR 02 - xiaohe
   type: vless
   server: 194.60.230.149
   port: 8443
@@ -24,11 +34,13 @@ proxy-groups:
   proxies:
   - AUTO
   - 🇮🇷 IR 01 - xiaohe
+  - 🇮🇷 IR 02 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
   - 🇮🇷 IR 01 - xiaohe
+  - 🇮🇷 IR 02 - xiaohe
 rules:
 - MATCH,PROXIES
